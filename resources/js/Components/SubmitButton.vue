@@ -33,15 +33,16 @@ function submit() {
     isLoading.value = true;
 
     // Si usas Ziggy:
-    props.form.post(route(props.route), {
-        onSuccess: () => {
-            isLoading.value = false;
-            props.form.reset(); // <--- limpiar el formulario
-        },
-        onError: () => {
-            isLoading.value = false;
-        },
-    });
+   props.form.post(props.route, {
+    onSuccess: () => {
+        isLoading.value = false;
+        props.form.reset();
+    },
+    onError: () => {
+        isLoading.value = false;
+    },
+});
+
 
 }
 </script>

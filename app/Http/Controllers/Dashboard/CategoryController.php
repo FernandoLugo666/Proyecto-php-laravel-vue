@@ -3,10 +3,10 @@
 namespace App\Http\Controllers\Dashboard;
 
 use App\Http\Controllers\Controller;
+use App\Http\Requests\StoreRequest;
 use App\Models\Category;
 use Illuminate\Http\Request;
 use Inertia\Inertia;
-use SebastianBergmann\CodeCoverage\Report\Html\Dashboard;
 
 class CategoryController extends Controller
 {
@@ -17,13 +17,12 @@ class CategoryController extends Controller
 
         return Inertia::render('Dashboard/Category/Create');
     }
-    public function crear(Request $request)
+    public function crear(StoreRequest $request)
     {
         // dd($request->all());
-        if ($request->isMethoD('POST')) {
+        if ($request->isMethod('POST')) {
 
             Category::create([
-
                 'title' => $request->title,
                 'slug' => $request->slug,
             ]);
