@@ -1,4 +1,6 @@
 <template>
+  <Title title="Crear categoria" />
+
   <div class="row p-8">
     <form @submit.prevent="submit">
       <div class="p-3">
@@ -26,9 +28,10 @@
 
 <script setup>
 import CustomInput from "@/Components/CustomInput.vue";
-import AppLayout from "@/Layouts/AppLayout.vue";
 import { useForm } from "@inertiajs/vue3";
 import Button from "primevue/button";
+import FormSection from "@/Components/FormSection.vue";
+import Title from "@/Components/Title.vue";
 
 const form = useForm({
   title: "",

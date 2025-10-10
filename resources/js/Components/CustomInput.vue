@@ -1,5 +1,5 @@
 <template>
-  <div class="field-wrapper ">
+  <div class="field-wrapper">
     <FloatLabel>
       <InputText
         v-model="internalValue"
@@ -12,7 +12,8 @@
       <label :for="id">{{ label }}<span v-if="required">*</span></label>
     </FloatLabel>
 
-    <Message severity="error" closable v-if="invalid">
+    <!-- 👇 Mueve el Message aquí dentro -->
+    <Message v-if="invalid" severity="error" closable class="error-message">
       {{ invalid }}
     </Message>
   </div>
@@ -55,3 +56,18 @@ watch(internalValue, (newValue) => {
   emit("update:modelValue", newValue);
 });
 </script>
+<style>
+.error-message {
+  margin-top: 4px;
+  width: 100%;
+  display: block;
+  border: none !important;
+}
+
+.error-message .p-message {
+  border: none !important;
+  background: transparent !important;
+  box-shadow: none !important;
+  padding: 0;
+}
+</style>

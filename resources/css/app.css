@@ -52,8 +52,6 @@ font-size: 16px;
 
 .field-wrapper {
   max-width: 400px; /* ajusta el valor a tu diseño */
-border:2px solid #005950 !important;
-border-radius: 5px;
 color:black;
 font-weight: bold;
 }
