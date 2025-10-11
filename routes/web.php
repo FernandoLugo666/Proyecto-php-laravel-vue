@@ -24,6 +24,15 @@ Route::middleware([
     })->name('dashboard');
 });
 
-Route::get('/category', [CategoryController::class, 'category'])->name('category');
-Route::post('/category', [CategoryController::class, 'category'])->name('category');
+
 Route::post('/crear', [CategoryController::class, 'crear'])->name('crear');
+
+Route::group(['middleware' => [
+    'auth:sanctum',
+    config('jetstream.auth_session'),
+    'verified',
+]], function () {
+
+    Route::get('/category', [CategoryController::class, 'category'])->name('category');
+    Route::post('/category', [CategoryController::class, 'category'])->name('category');
+});
