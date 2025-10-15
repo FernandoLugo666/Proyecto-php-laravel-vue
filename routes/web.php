@@ -35,4 +35,6 @@ Route::group(['middleware' => [
 
     Route::get('/category', [CategoryController::class, 'category'])->name('category');
     Route::post('/category', [CategoryController::class, 'category'])->name('category');
+    Route::get('/update-category/{id}', [CategoryController::class, 'updatecategory'])->name('updatecategory');
+    Route::put('/update-category/{id}', [CategoryController::class, 'updatecategory'])->name('updatecategory');
 });

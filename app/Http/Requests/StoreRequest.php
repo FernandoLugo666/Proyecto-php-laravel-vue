@@ -34,6 +34,12 @@ class StoreRequest extends FormRequest
                     'title' => 'required|min:5|max:255',
                     'slug' => 'required|min:5|max:255'
                 ];
+
+            case 'PUT':
+                return [
+                    'title' => 'required|min:5|max:255',
+                    'slug' => 'required|min:5|max:255'
+                ];
                 break;
         }
     }

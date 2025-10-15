@@ -5,15 +5,17 @@ import { createApp, h } from 'vue';
 import { createInertiaApp } from '@inertiajs/vue3';
 import { resolvePageComponent } from 'laravel-vite-plugin/inertia-helpers';
 import { ZiggyVue } from '../../vendor/tightenco/ziggy';
-import PrimeVue from 'primevue/config'; // ✅ Importa PrimeVue
-import 'primevue/resources/themes/saga-blue/theme.css'; // ✅ funciona en v3
+import PrimeVue from 'primevue/config';
+import ToastService from 'primevue/toastservice'; // ✅ Importar el servicio de Toast
+import Toast from 'primevue/toast'; // ✅ Importar el componente Toast
 
+// Estilos
+import 'primevue/resources/themes/saga-blue/theme.css';
+import 'primevue/resources/primevue.min.css';
+import 'primeicons/primeicons.css';
 
-import 'primevue/resources/primevue.min.css'; // Estilos base
-import 'primeicons/primeicons.css'; // Iconos
 import FloatLabel from 'primevue/floatlabel';
 import InputText from 'primevue/inputtext';
-
 
 const appName = import.meta.env.VITE_APP_NAME || 'Laravel';
 
@@ -24,13 +26,15 @@ createInertiaApp({
     setup({ el, App, props, plugin }) {
         const app = createApp({ render: () => h(App, props) });
 
-        app.use(plugin);        // Inertia
-        app.use(ZiggyVue);      // Ziggy
-        app.use(PrimeVue);      // ✅ PrimeVue
+        app.use(plugin);
+        app.use(ZiggyVue);
+        app.use(PrimeVue);
+        app.use(ToastService); // ✅ Activar servicio Toast
 
-        //Componentes globales
+        // Componentes globales
         app.component('FloatLabel', FloatLabel);
         app.component('InputText', InputText);
+        app.component('Toast', Toast); // ✅ Registrar Toast globalmente
 
         return app.mount(el);
     },
