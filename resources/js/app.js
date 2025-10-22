@@ -8,6 +8,8 @@ import { ZiggyVue } from '../../vendor/tightenco/ziggy';
 import PrimeVue from 'primevue/config';
 import ToastService from 'primevue/toastservice'; // ✅ Importar el servicio de Toast
 import Toast from 'primevue/toast'; // ✅ Importar el componente Toast
+import DataTable from 'primevue/datatable';
+import Column from 'primevue/column';
 
 // Estilos
 import 'primevue/resources/themes/saga-blue/theme.css';
@@ -35,6 +37,9 @@ createInertiaApp({
         app.component('FloatLabel', FloatLabel);
         app.component('InputText', InputText);
         app.component('Toast', Toast); // ✅ Registrar Toast globalmente
+        app.component('DataTable', DataTable);
+        app.component('Column', Column);
+
 
         return app.mount(el);
     },

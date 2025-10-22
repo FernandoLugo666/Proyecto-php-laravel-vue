@@ -33,6 +33,7 @@ Route::group(['middleware' => [
     'verified',
 ]], function () {
 
+    Route::get('/index', [CategoryController::class, 'index'])->name('index');
     Route::get('/category', [CategoryController::class, 'category'])->name('category');
     Route::post('/category', [CategoryController::class, 'category'])->name('category');
     Route::get('/update-category/{id}', [CategoryController::class, 'updatecategory'])->name('updatecategory');

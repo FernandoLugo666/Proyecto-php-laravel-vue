@@ -10,6 +10,12 @@ use Inertia\Inertia;
 
 class CategoryController extends Controller
 {
+    public function index()
+    {
+        $categories = Category::all();
+        return Inertia::render('Dashboard/Category/Index', ['categories' => $categories]);
+    }
+
     public function category(Request $request)
     {
         if ($request->isMethod('POST')) {
