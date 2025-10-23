@@ -33,9 +33,9 @@ Route::group(['middleware' => [
     'verified',
 ]], function () {
 
-    Route::get('/index', [CategoryController::class, 'index'])->name('index');
     Route::get('/category', [CategoryController::class, 'category'])->name('category');
-    Route::post('/category', [CategoryController::class, 'category'])->name('category');
+    Route::get('/category-create', [CategoryController::class, 'categoryCreate'])->name('categoryCreate');
+    Route::post('/category-create', [CategoryController::class, 'categoryCreate'])->name('categoryCreate');
     Route::get('/update-category/{id}', [CategoryController::class, 'updatecategory'])->name('updatecategory');
     Route::put('/update-category/{id}', [CategoryController::class, 'updatecategory'])->name('updatecategory');
 });

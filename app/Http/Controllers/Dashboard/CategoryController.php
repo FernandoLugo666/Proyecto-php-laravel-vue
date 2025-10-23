@@ -10,13 +10,13 @@ use Inertia\Inertia;
 
 class CategoryController extends Controller
 {
-    public function index()
+    public function category()
     {
         $categories = Category::all();
-        return Inertia::render('Dashboard/Category/Index', ['categories' => $categories]);
+        return Inertia::render('Dashboard/Category/Category', ['categories' => $categories]);
     }
 
-    public function category(Request $request)
+    public function categoryCreate(Request $request)
     {
         if ($request->isMethod('POST')) {
         }
@@ -38,8 +38,6 @@ class CategoryController extends Controller
     {
         $data = Category::findOrFail($id);
         if ($request->isMethod('PUT')) {
-            // dd($request->all());
-
             $data->update(
                 [
                     'title' => $request->title,
