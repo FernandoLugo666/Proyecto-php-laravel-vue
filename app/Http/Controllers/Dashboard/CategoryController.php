@@ -12,8 +12,9 @@ class CategoryController extends Controller
 {
     public function category()
     {
-        $categories = Category::all();
-        return Inertia::render('Dashboard/Category/Category', ['categories' => $categories]);
+        $data = Category::paginate();
+        // dd($categories);
+        return Inertia::render('Dashboard/Category/Category', ['data' => $data]);
     }
 
     public function categoryCreate(Request $request)
