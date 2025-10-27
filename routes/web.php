@@ -38,4 +38,5 @@ Route::group(['middleware' => [
     Route::post('/category-create', [CategoryController::class, 'categoryCreate'])->name('categoryCreate');
     Route::get('/update-category/{id}', [CategoryController::class, 'updatecategory'])->name('updatecategory');
     Route::put('/update-category/{id}', [CategoryController::class, 'updatecategory'])->name('updatecategory');
+    Route::delete('/delete-category/{id}', [CategoryController::class, 'deleteCategory'])->name('deleteCategory');
 });

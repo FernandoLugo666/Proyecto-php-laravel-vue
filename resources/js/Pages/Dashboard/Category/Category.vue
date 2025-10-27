@@ -1,5 +1,6 @@
 <template>
   <Title title="Categorias" />
+  <Toast />
 
   <div class="button-container">
     <Button class="createButton" @click="createCategory()">Crear</Button>
@@ -31,6 +32,15 @@
           />
         </template>
       </Column>
+      <Column header="Eliminar">
+        <template #body="slotProps">
+          <Button
+            icon="pi pi-trash"
+            class="p-button-rounded deleteButton"
+            @click="deleteCategory(slotProps.data.id)"
+          />
+        </template>
+      </Column>
     </DataTable>
   </div>
 </template>
@@ -40,13 +50,15 @@ import Title from "@/Components/Title.vue";
 import { router } from "@inertiajs/vue3";
 import Button from "primevue/button";
 import { ref } from "vue";
+import { useToast } from "primevue/usetoast";
+
+const toast = useToast();
 
 const props = defineProps({
-  data: Object, // 👈 es un objeto con data, links, etc.
+  data: Object,
 });
 
-const rows = ref(5); // 👈 control del número de filas
-
+const rows = ref(5);
 const editCategory = (id) => {
   router.get(`/update-category/${id}`);
 };
@@ -54,9 +66,34 @@ const editCategory = (id) => {
 const createCategory = () => {
   router.get("/category-create");
 };
+
+const deleteCategory = (id) => {
+  if (confirm("¿Seguro que deseas eliminar esta categoría?")) {
+    router.delete(`/delete-category/${id}`, {
+      onSuccess: () => {
+        try {
+          // Lógica para eliminar la categoría
+          toast.add({
+            severity: "success",
+            summary: "Eliminado",
+            detail: "Categoría eliminada correctamente",
+            life: 3000,
+          });
+        } catch (error) {
+          toast.add({
+            severity: "error",
+            summary: "Error",
+            detail: "No se pudo eliminar la categoría",
+            life: 3000,
+          });
+        }
+      },
+    });
+  }
+};
 </script>
 
-<style>
+<style scoped>
 .button-container {
   display: flex;
   justify-content: flex-end;
@@ -90,36 +127,40 @@ const createCategory = () => {
   min-width: 70px;
   padding-right: 10px;
 }
-/* Asegura que los bordes se muestren correctamente */
-.custom-table .p-datatable-table {
-  border-collapse: separate !important; /* 👈 evita que los bordes se unan */
-  border-spacing: 4px !important; /* 👈 separa las celdas */
+
+/* ✅ Estilos internos del DataTable con :deep() */
+:deep(.custom-table .p-datatable-table) {
+  border-collapse: separate !important;
+  border-spacing: 4px !important;
 }
 
-/* Bordes azules para las celdas del cuerpo */
-.custom-table .p-datatable-tbody > tr > td {
+:deep(.custom-table .p-datatable-tbody > tr > td) {
   border: 2px solid #007bff !important;
   border-radius: 6px !important;
-  background-color: #f0f8ff !important; /* azul muy claro */
+  background-color: #f0f8ff !important;
   padding: 10px !important;
 }
 
-/* Encabezados con fondo azul */
-.custom-table .p-datatable-thead > tr > th {
+:deep(.custom-table .p-datatable-thead > tr > th) {
   background-color: #007bff !important;
   color: white !important;
   font-weight: bold !important;
   text-align: center !important;
   border: 2px solid #007bff !important;
 }
-.p-paginator-page {
+
+:deep(.p-paginator-page) {
   color: white !important;
   background-color: rgb(82, 186, 82);
   margin-right: 5px;
   border-radius: 20px;
 }
-.p-highlight {
+
+:deep(.p-highlight) {
   background-color: #007bff !important;
   color: white !important;
+}
+.deleteButton {
+  background-color: red !important;
 }
 </style>

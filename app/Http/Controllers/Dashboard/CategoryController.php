@@ -48,4 +48,9 @@ class CategoryController extends Controller
         }
         return Inertia::render('Dashboard/Category/UpdateCategory', ['data' => $data]);
     }
+    public function deleteCategory($id)
+    {
+        $delete = Category::findOrFail($id);
+        $delete->delete();
+    }
 }
